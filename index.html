@@ -3,20 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>СЕПТИК ПРОФИ — монтаж, обслуживание и откачка септиков</title>
-<meta name="description" content="Автономная канализация под ключ: монтаж септиков, обслуживание, откачка, ремонт. Гарантия по договору, выезд специалиста на участок.">
-<link rel="icon" type="image/png" href="assets/favicon.png">
+<title>СЕПТИК ПРОФИ — монтаж, обслуживание и откачка септиков в рассрочку</title>
+<meta name="description" content="Автономная канализация под ключ: монтаж септиков, обслуживание, откачка, ремонт. Рассрочка 0%. Гарантия по договору. Звоните: +7 (910) 785-00-07.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <style>
   :root {
-    --primary: #0b2a4a;
-    --primary-dark: #081f38;
-    --accent: #2ec4e8;
-    --accent-dark: #1d9cc4;
-    --bg-light: #f4f8fb;
-    --text: #22303e;
-    --text-muted: #5d6b7a;
+    --primary: #14532d;
+    --primary-dark: #0d3b1e;
+    --accent: #22c55e;
+    --accent-dark: #16a34a;
+    --amber: #f59e0b;
+    --amber-dark: #b45309;
+    --bg-light: #f2faf4;
+    --text: #1f2937;
+    --text-muted: #5b6b5f;
     --white: #ffffff;
-    --shadow: 0 10px 30px rgba(8, 31, 56, 0.10);
+    --shadow: 0 10px 30px rgba(13, 59, 30, 0.10);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -32,34 +34,42 @@
 
   .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
 
+  /* Top bar */
+  .topbar { background: var(--primary-dark); color: var(--white); font-size: 0.9rem; }
+  .topbar-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; padding: 8px 24px; max-width: 1140px; margin: 0 auto; flex-wrap: wrap;
+  }
+  .topbar .worktime { opacity: 0.85; }
+  .topbar .phones { display: flex; gap: 20px; align-items: center; }
+  .topbar a { color: var(--white); text-decoration: none; font-weight: 700; white-space: nowrap; }
+  .topbar a:hover { color: var(--accent); }
+
   /* Header */
   header {
     position: sticky; top: 0; z-index: 100;
-    background: rgba(255,255,255,0.96);
+    background: rgba(255,255,255,0.97);
     backdrop-filter: blur(8px);
-    box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.07);
   }
-
   .header-inner {
     display: flex; align-items: center; justify-content: space-between;
     padding: 10px 0;
   }
+  .logo img { height: 56px; display: block; }
 
-  .logo img { height: 52px; display: block; }
-
-  nav { display: flex; gap: 28px; align-items: center; }
-
+  nav { display: flex; gap: 26px; align-items: center; }
   nav a {
     color: var(--text); text-decoration: none; font-size: 0.95rem;
     font-weight: 500; transition: color 0.2s;
   }
-  nav a:hover { color: var(--primary); }
+  nav a:hover { color: var(--accent-dark); }
 
   .nav-cta {
-    background: var(--primary); color: var(--white) !important;
-    padding: 10px 20px; border-radius: 8px; font-weight: 700;
+    background: var(--amber); color: #5b3a00 !important;
+    padding: 10px 18px; border-radius: 8px; font-weight: 800;
   }
-  .nav-cta:hover { background: var(--primary-dark); }
+  .nav-cta:hover { background: #fbbf24; }
 
   .burger {
     display: none; background: none; border: none; cursor: pointer; padding: 6px;
@@ -70,48 +80,90 @@
 
   /* Hero */
   .hero {
-    position: relative;
-    background:
-      linear-gradient(135deg, rgba(8,31,56,0.92) 0%, rgba(11,42,74,0.82) 45%, rgba(13,70,110,0.72) 100%),
-      url('assets/bg-hero.png') center / cover no-repeat;
-    color: var(--white);
-    padding: 88px 0 84px;
+    background: linear-gradient(150deg, #eafaf0 0%, #ffffff 55%, #e3f6e9 100%);
+    padding: 72px 0 72px;
+    position: relative; overflow: hidden;
   }
+  .hero::before {
+    content: ""; position: absolute; top: -80px; right: -80px;
+    width: 320px; height: 320px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(34,197,94,0.14), transparent 70%);
+  }
+  .hero-inner { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; position: relative; }
 
-  .hero-inner { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
-
-  .hero .logo-hero { display: flex; justify-content: center; margin-bottom: 28px; }
-  .hero .logo-hero img { max-width: 280px; height: auto; border-radius: 12px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff7e6; border: 1px solid #fcd34d; color: var(--amber-dark);
+    font-size: 0.85rem; font-weight: 800; padding: 7px 16px; border-radius: 30px;
+    margin-bottom: 18px;
+  }
 
   .hero h1 {
-    font-size: 2.4rem; line-height: 1.2; font-weight: 800;
-    margin-bottom: 18px; letter-spacing: -0.02em;
+    font-size: 2.5rem; line-height: 1.18; font-weight: 800;
+    margin-bottom: 16px; letter-spacing: -0.02em; color: var(--primary-dark);
   }
-  .hero h1 .accent-text { color: var(--accent); }
+  .hero h1 .accent-text { color: var(--accent-dark); }
 
-  .hero p.lead { font-size: 1.12rem; opacity: 0.92; max-width: 540px; margin-bottom: 30px; }
+  .hero p.lead { font-size: 1.1rem; color: var(--text-muted); max-width: 500px; margin-bottom: 24px; }
+
+  .hero-phones { display: flex; flex-direction: column; gap: 8px; margin-bottom: 26px; }
+  .hero-phones a {
+    font-size: 1.5rem; font-weight: 800; color: var(--primary-dark); text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .hero-phones a:hover { color: var(--accent-dark); }
+  .hero-phones small { font-size: 0.85rem; color: var(--text-muted); font-weight: 400; }
 
   .btn {
-    display: inline-block; padding: 14px 32px; border-radius: 8px;
-    font-weight: 700; font-size: 1rem; text-decoration: none;
+    display: inline-block; padding: 15px 32px; border-radius: 10px;
+    font-weight: 800; font-size: 1.02rem; text-decoration: none;
     transition: transform 0.2s, box-shadow 0.2s;
   }
-  .btn-primary { background: var(--accent); color: var(--primary-dark); }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(46,196,232,0.45); }
-  .btn-outline { border: 2px solid rgba(255,255,255,0.7); color: var(--white); margin-left: 12px; }
-  .btn-outline:hover { background: rgba(255,255,255,0.12); }
+  .btn-primary { background: var(--accent); color: var(--white); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(34,197,94,0.4); }
+  .btn-amber { background: var(--amber); color: #5b3a00; }
+  .btn-amber:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,158,11,0.45); }
+  .btn-outline { border: 2px solid var(--accent-dark); color: var(--accent-dark); margin-left: 12px; }
+  .btn-outline:hover { background: rgba(34,197,94,0.08); }
+
+  .hero-photo-wrap { position: relative; }
+  .hero-photo-wrap img {
+    width: 100%; max-height: 480px; object-fit: cover;
+    border-radius: 20px; box-shadow: 0 24px 60px rgba(13,59,30,0.25);
+    border: 5px solid var(--white);
+  }
+  .photo-float {
+    position: absolute; bottom: -22px; left: -22px;
+    background: var(--white); border-radius: 14px; box-shadow: var(--shadow);
+    padding: 14px 20px; display: flex; align-items: center; gap: 12px;
+    border-left: 5px solid var(--amber);
+  }
+  .photo-float b { display: block; font-size: 1.05rem; color: var(--primary-dark); }
+  .photo-float span { font-size: 0.82rem; color: var(--text-muted); }
 
   .hero-stats {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 40px;
   }
-  .stat { background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.16); border-radius: 12px; padding: 18px; }
-  .stat b { display: block; font-size: 1.55rem; color: var(--accent); }
-  .stat span { font-size: 0.84rem; opacity: 0.85; }
+  .stat {
+    background: var(--white); border: 1px solid #d9efe1; border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .stat b { display: block; font-size: 1.4rem; color: var(--accent-dark); }
+  .stat span { font-size: 0.82rem; color: var(--text-muted); }
+
+  /* Installment banner */
+  .inst-banner { background: linear-gradient(100deg, var(--primary-dark), var(--primary)); color: var(--white); }
+  .inst-banner-inner {
+    display: flex; align-items: center; justify-content: space-between; gap: 28px;
+    flex-wrap: wrap; padding: 26px 24px; max-width: 1140px; margin: 0 auto;
+  }
+  .inst-banner h3 { font-size: 1.45rem; margin-bottom: 4px; }
+  .inst-banner h3 span { color: #fbbf24; }
+  .inst-banner p { opacity: 0.9; font-size: 0.95rem; }
 
   /* Sections */
-  section { padding: 84px 0; }
-
-  .section-title { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; }
+  section { padding: 80px 0; }
+  .section-title { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; color: var(--primary-dark); }
   .section-sub { color: var(--text-muted); max-width: 640px; margin-bottom: 44px; }
   .center { text-align: center; }
   .center .section-sub { margin-left: auto; margin-right: auto; }
@@ -119,18 +171,50 @@
   /* Services */
   .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .card {
-    background: var(--white); border: 1px solid #e3e9f0; border-radius: 16px;
+    background: var(--white); border: 1px solid #dcefe3; border-radius: 16px;
     padding: 30px; box-shadow: var(--shadow); transition: transform 0.25s;
   }
   .card:hover { transform: translateY(-6px); }
   .card-icon {
     width: 52px; height: 52px; border-radius: 12px;
-    background: linear-gradient(135deg, var(--primary), #155a94);
+    background: linear-gradient(135deg, var(--primary), var(--accent-dark));
     display: flex; align-items: center; justify-content: center;
     font-size: 1.5rem; color: var(--white); margin-bottom: 18px;
   }
   .card h3 { font-size: 1.12rem; margin-bottom: 10px; }
   .card p { color: var(--text-muted); font-size: 0.94rem; }
+  .card .inst-tag {
+    display: inline-block; margin-top: 12px; background: #fff7e6;
+    border: 1px solid #fcd34d; color: var(--amber-dark);
+    font-size: 0.78rem; font-weight: 800; padding: 4px 12px; border-radius: 20px;
+  }
+
+  /* Installment detail */
+  .installment { background: var(--bg-light); }
+  .inst-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .inst-item {
+    background: var(--white); border-radius: 14px; padding: 26px 22px;
+    box-shadow: var(--shadow); text-align: center;
+  }
+  .inst-item .big { font-size: 1.9rem; font-weight: 800; color: var(--accent-dark); margin-bottom: 6px; }
+  .inst-item .big.amber { color: var(--amber-dark); }
+  .inst-item p { color: var(--text-muted); font-size: 0.9rem; }
+
+  /* How it works */
+  .how-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: center; }
+  .how-grid img { width: 100%; border-radius: 16px; box-shadow: var(--shadow); }
+  .how-list { list-style: none; margin-top: 8px; }
+  .how-list li {
+    position: relative; padding: 12px 0 12px 36px; border-bottom: 1px solid #e8f2ec;
+    font-size: 0.98rem;
+  }
+  .how-list li:last-child { border-bottom: none; }
+  .how-list li::before {
+    content: ""; position: absolute; left: 0; top: 18px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 0 4px rgba(34,197,94,0.18);
+  }
+  .how-list b { color: var(--primary); }
 
   /* Advantages */
   .advantages { background: var(--bg-light); }
@@ -141,45 +225,29 @@
   }
   .adv-check {
     flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%;
-    background: #e0f6fc; color: var(--accent-dark); font-weight: 800;
+    background: #dcfce7; color: var(--accent-dark); font-weight: 800;
     display: flex; align-items: center; justify-content: center;
   }
   .adv-item h4 { font-size: 1.02rem; margin-bottom: 6px; }
   .adv-item p { color: var(--text-muted); font-size: 0.92rem; }
 
-  /* How it works */
-  .how-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: center; }
-  .how-grid img { width: 100%; border-radius: 16px; box-shadow: var(--shadow); }
-  .how-list { list-style: none; margin-top: 8px; }
-  .how-list li {
-    position: relative; padding: 12px 0 12px 36px; border-bottom: 1px solid #edf1f5;
-    font-size: 0.98rem;
-  }
-  .how-list li:last-child { border-bottom: none; }
-  .how-list li::before {
-    content: ""; position: absolute; left: 0; top: 18px;
-    width: 10px; height: 10px; border-radius: 50%;
-    background: var(--accent); box-shadow: 0 0 0 4px rgba(46,196,232,0.2);
-  }
-  .how-list b { color: var(--primary); }
-
   /* Process */
   .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: step; }
   .step {
-    background: var(--white); border: 1px solid #e3e9f0; border-radius: 16px;
+    background: var(--white); border: 1px solid #dcefe3; border-radius: 16px;
     padding: 28px 24px; position: relative;
   }
   .step::before {
     counter-increment: step; content: "0" counter(step);
-    font-size: 2rem; font-weight: 800; color: rgba(11,42,74,0.16);
+    font-size: 2rem; font-weight: 800; color: rgba(21,128,61,0.18);
     display: block; margin-bottom: 12px;
   }
   .step h4 { margin-bottom: 8px; }
   .step p { color: var(--text-muted); font-size: 0.9rem; }
 
   /* Contact */
-  .contact { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: var(--white); }
-  .contact .section-sub { color: rgba(255,255,255,0.8); }
+  .contact { background: linear-gradient(140deg, var(--primary-dark), var(--primary)); color: var(--white); }
+  .contact .section-sub { color: rgba(255,255,255,0.82); }
   .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
   .contact-info h3 { font-size: 1.3rem; margin-bottom: 24px; }
   .contact-line { display: flex; gap: 14px; margin-bottom: 20px; align-items: center; }
@@ -190,6 +258,8 @@
   }
   .contact-line b { display: block; font-size: 0.95rem; }
   .contact-line span { font-size: 0.88rem; opacity: 0.85; }
+  .contact-line a { color: #fbbf24; text-decoration: none; font-weight: 800; font-size: 1.05rem; }
+  .contact-line a:hover { text-decoration: underline; }
 
   form {
     display: grid; gap: 16px; background: rgba(255,255,255,0.08);
@@ -201,15 +271,19 @@
     border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.95);
     color: var(--text); font-family: inherit; font-size: 0.95rem;
   }
-  form textarea { min-height: 100px; resize: vertical; }
+  form textarea { min-height: 90px; resize: vertical; }
+  .checkbox-row { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; }
+  .checkbox-row input { width: 18px; height: 18px; accent-color: var(--amber); }
   .form-note { font-size: 0.8rem; opacity: 0.85; }
 
   /* Footer */
-  footer { background: var(--primary-dark); color: rgba(255,255,255,0.75); padding: 36px 0; font-size: 0.9rem; }
-  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-  footer img.logo-foot { height: 44px; background: var(--white); border-radius: 8px; padding: 4px; }
+  footer { background: var(--primary-dark); color: rgba(255,255,255,0.75); padding: 32px 0; font-size: 0.9rem; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  footer img { height: 52px; }
+  footer .foot-phones a { color: var(--white); text-decoration: none; font-weight: 700; margin-right: 16px; }
+  footer .foot-phones a:hover { color: var(--accent); }
 
-  /* Reveal animation */
+  /* Reveal */
   .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
   .reveal.visible { opacity: 1; transform: translateY(0); }
 
@@ -218,7 +292,9 @@
     .hero-inner, .contact-grid, .how-grid { grid-template-columns: 1fr; }
     .services-grid { grid-template-columns: repeat(2, 1fr); }
     .process-grid { grid-template-columns: repeat(2, 1fr); }
-    .hero h1 { font-size: 2rem; }
+    .inst-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero h1 { font-size: 2.1rem; }
+    .photo-float { left: 12px; }
     nav {
       display: none; position: absolute; top: 100%; left: 0; right: 0;
       background: var(--white); flex-direction: column; gap: 0;
@@ -232,26 +308,38 @@
 
   @media (max-width: 600px) {
     .services-grid, .adv-grid, .process-grid { grid-template-columns: 1fr; }
-    .hero { padding: 60px 0; }
+    .hero { padding: 48px 0 64px; }
     .hero-stats { grid-template-columns: 1fr; }
-    section { padding: 60px 0; }
-    .section-title { font-size: 1.55rem; }
+    .hero-phones a { font-size: 1.3rem; }
+    section { padding: 56px 0; }
+    .section-title { font-size: 1.6rem; }
     .btn-outline { margin-left: 0; margin-top: 12px; }
-    .hero .logo-hero img { max-width: 220px; }
+    .inst-banner-inner { justify-content: flex-start; }
   }
 </style>
 </head>
 <body>
 
+<!-- Top bar -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="worktime">Ежедневно 8:00–20:00 · Выезд по всему региону</span>
+    <div class="phones">
+      <a href="tel:+79107850007">+7 (910) 785-00-07</a>
+      <a href="tel:+79203035007">+7 (920) 303-50-07</a>
+    </div>
+  </div>
+</div>
+
 <!-- Header -->
 <header>
   <div class="container header-inner">
-    <a href="#" class="logo"><img src="assets/logo-header.png" alt="СЕПТИК ПРОФИ"></a>
+    <a href="#" class="logo"><img src="assets/logo.svg" alt="СЕПТИК ПРОФИ"></a>
     <nav id="nav">
       <a href="#services">Услуги</a>
+      <a href="#installment">Рассрочка</a>
       <a href="#how">Как это работает</a>
       <a href="#advantages">Преимущества</a>
-      <a href="#process">Этапы</a>
       <a href="#contact" class="nav-cta">Оставить заявку</a>
     </nav>
     <button class="burger" id="burger" aria-label="Меню">
@@ -264,10 +352,16 @@
 <section class="hero">
   <div class="container hero-inner">
     <div>
-      <h1>Автономная канализация <span class="accent-text">под ключ</span> для дома и дачи</h1>
-      <p class="lead">Монтаж, обслуживание и откачка септиков. Подбираем станцию под ваш участок, устанавливаем за 1–2 дня и берём систему на сервисное обслуживание.</p>
+      <div class="hero-badge">⏱ Рассрочка 0% — без банка и переплат</div>
+      <h1>Монтаж септика <span class="accent-text">под ключ</span> — сегодня заявка, через 2 дня чистый участок</h1>
+      <p class="lead">Устанавливаем автономную канализацию для домов и дач. Подберём станцию под ваш участок, смонтируем за 1–2 дня и оформим рассрочку без первого взноса.</p>
+      <div class="hero-phones">
+        <a href="tel:+79107850007">📞 +7 (910) 785-00-07</a>
+        <a href="tel:+79203035007">📞 +7 (920) 303-50-07</a>
+        <small>Звоните — проконсультируем и рассчитаем стоимость за 15 минут</small>
+      </div>
       <div>
-        <a href="#contact" class="btn btn-primary">Рассчитать стоимость</a>
+        <a href="#contact" class="btn btn-amber">Получить рассрочку 0%</a>
         <a href="#services" class="btn btn-outline">Наши услуги</a>
       </div>
       <div class="hero-stats">
@@ -276,32 +370,48 @@
         <div class="stat"><b>3 года</b><span>гарантии по договору</span></div>
       </div>
     </div>
-    <div class="logo-hero">
-      <img src="assets/logo-dark.png" alt="СЕПТИК ПРОФИ — логотип">
+    <div class="hero-photo-wrap">
+      <img src="assets/hero-photo.jpg" alt="Монтаж септика СЕПТИК ПРОФИ">
+      <div class="photo-float">
+        <div style="font-size:2rem">🟢</div>
+        <div><b>Рассрочка 0%</b><span>от 6 до 24 месяцев</span></div>
+      </div>
     </div>
   </div>
 </section>
+
+<!-- Installment banner -->
+<div class="inst-banner">
+  <div class="inst-banner-inner">
+    <div>
+      <h3>💰 Рассрочка <span>0%</span> на монтаж и септик</h3>
+      <p>Без банка, без справок и первого взноса — платите частями по договору с нами.</p>
+    </div>
+    <a href="#contact" class="btn btn-amber">Узнать условия</a>
+  </div>
+</div>
 
 <!-- Services -->
 <section id="services">
   <div class="container">
     <h2 class="section-title reveal">Наши услуги</h2>
-    <p class="section-sub reveal">Полный цикл работ по автономной канализации: от проекта и монтажа до регулярного сервиса.</p>
+    <p class="section-sub reveal">Полный цикл работ по автономной канализации: от проекта и монтажа до регулярного сервиса. Всё — с возможностью рассрочки.</p>
     <div class="services-grid">
       <div class="card reveal">
         <div class="card-icon">🛠️</div>
         <h3>Монтаж септиков</h3>
         <p>Установка под ключ станций Топас, Юнилос, Танк, Астра и других. Земляные работы, подключение, запуск.</p>
-      </div>
-      <div class="card reveal">
-        <div class="card-icon">🔧</div>
-        <h3>Обслуживание и сервис</h3>
-        <p>Плановое ТО, чистка фильтров и аэраторов, замена расходников, профилактика поломок.</p>
+        <span class="inst-tag">Рассрочка 0%</span>
       </div>
       <div class="card reveal">
         <div class="card-icon">🚛</div>
         <h3>Откачка и очистка</h3>
         <p>Вызов ассенизатора, откачка накопительных ёмкостей, промывка и дезинфекция системы.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🔧</div>
+        <h3>Обслуживание и сервис</h3>
+        <p>Плановое ТО, чистка фильтров и аэраторов, замена расходников, профилактика поломок.</p>
       </div>
       <div class="card reveal">
         <div class="card-icon">📐</div>
@@ -316,14 +426,41 @@
       <div class="card reveal">
         <div class="card-icon">🏠</div>
         <h3>Канализация под ключ</h3>
-        <p>Автономная система «под ключ»: проект, монтаж, подключение дома, гарантия и сервисный договор.</p>
+        <p>Проект, монтаж, подключение дома, гарантия и сервисный договор — одна компания, одна ответственность.</p>
+        <span class="inst-tag">Рассрочка 0%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Installment detail -->
+<section class="installment" id="installment">
+  <div class="container">
+    <h2 class="section-title reveal">Рассрочка 0% — это просто</h2>
+    <p class="section-sub reveal">Установите септик сейчас, а платите частями — без кредита, банков и скрытых процентов.</p>
+    <div class="inst-grid">
+      <div class="inst-item reveal">
+        <div class="big">0%</div>
+        <p>Переплата — цена не меняется, как при полной оплате</p>
+      </div>
+      <div class="inst-item reveal">
+        <div class="big">0 ₽</div>
+        <p>Первый взнос — начинайте с нуля, без справок о доходах</p>
+      </div>
+      <div class="inst-item reveal">
+        <div class="big amber">6–24</div>
+        <p>Месяцев на оплату — удобный график платежей в договоре</p>
+      </div>
+      <div class="inst-item reveal">
+        <div class="big">📋</div>
+        <p>Официальный договор с графиком — без сюрпризов и скрытых условий</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- How it works -->
-<section class="advantages" id="how">
+<section id="how">
   <div class="container">
     <h2 class="section-title reveal">Как работает автономная канализация</h2>
     <p class="section-sub reveal">Септик — это локальное очистное сооружение: стоки очищаются прямо на участке и не требуют подключения к центральной сети.</p>
@@ -342,7 +479,7 @@
 </section>
 
 <!-- Advantages -->
-<section id="advantages">
+<section class="advantages" id="advantages">
   <div class="container">
     <h2 class="section-title reveal">Почему СЕПТИК ПРОФИ</h2>
     <p class="section-sub reveal">Работаем официально: договор, смета и гарантия — всё фиксируется на бумаге.</p>
@@ -361,15 +498,15 @@
       </div>
       <div class="adv-item reveal">
         <div class="adv-check">✓</div>
+        <div><h4>Рассрочка 0%</h4><p>Устанавливаем сразу, оплата частями от 6 до 24 месяцев по договору — без банков и переплат.</p></div>
+      </div>
+      <div class="adv-item reveal">
+        <div class="adv-check">✓</div>
         <div><h4>Свой парк техники</h4><p>Собственные экскаватор, спецтехника и ассенизатор — не зависим от подрядчиков по срокам.</p></div>
       </div>
       <div class="adv-item reveal">
         <div class="adv-check">✓</div>
         <div><h4>Сервис и поддержка</h4><p>Заключаем сервисный договор: плановое ТО, выезд по заявке, напоминание о обслуживании.</p></div>
-      </div>
-      <div class="adv-item reveal">
-        <div class="adv-check">✓</div>
-        <div><h4>Работаем по договору</h4><p>Официальное оформление, чеки и документы для юридических и частных лиц.</p></div>
       </div>
     </div>
   </div>
@@ -404,26 +541,30 @@
 <!-- Contact -->
 <section class="contact" id="contact">
   <div class="container">
-    <h2 class="section-title reveal">Рассчитайте стоимость монтажа</h2>
-    <p class="section-sub reveal">Оставьте заявку — перезвоним в течение 15 минут, ответим на вопросы и предложим варианты под ваш участок.</p>
+    <h2 class="section-title reveal">Оставьте заявку — перезвоним за 15 минут</h2>
+    <p class="section-sub reveal">Проконсультируем, рассчитаем стоимость и расскажем об условиях рассрочки 0%.</p>
     <div class="contact-grid">
       <div class="contact-info reveal">
         <h3>Контакты</h3>
         <div class="contact-line">
           <div class="icon">📞</div>
-          <div><b>Телефон</b><span>+7 (___) ___-__-__</span></div>
+          <div><b>Телефон</b><a href="tel:+79107850007">+7 (910) 785-00-07</a></div>
         </div>
         <div class="contact-line">
-          <div class="icon">✉️</div>
-          <div><b>Email</b><span>info@septik-profi.ru</span></div>
+          <div class="icon">📞</div>
+          <div><b>Телефон</b><a href="tel:+79203035007">+7 (920) 303-50-07</a></div>
         </div>
         <div class="contact-line">
           <div class="icon">🕐</div>
-          <div><b>Режим работы</b><span>Пн–Вс, 8:00–20:00</span></div>
+          <div><b>Режим работы</b><span>Ежедневно 8:00–20:00</span></div>
         </div>
         <div class="contact-line">
           <div class="icon">📍</div>
           <div><b>Выезд</b><span>По всему региону — бесплатно при заключении договора</span></div>
+        </div>
+        <div class="contact-line">
+          <div class="icon">💰</div>
+          <div><b>Рассрочка</b><span>0% · от 6 до 24 месяцев · без первого взноса</span></div>
         </div>
       </div>
       <form id="contact-form" class="reveal" novalidate>
@@ -434,6 +575,7 @@
         <label for="service">Услуга</label>
         <select id="service" name="service">
           <option>Монтаж септика</option>
+          <option>Монтаж + рассрочка 0%</option>
           <option>Обслуживание / ТО</option>
           <option>Откачка</option>
           <option>Ремонт</option>
@@ -441,7 +583,11 @@
         </select>
         <label for="msg">Комментарий</label>
         <textarea id="msg" name="msg" placeholder="Например: дом на 4 человека, постоянное проживание, участок 10 соток"></textarea>
-        <button type="submit" class="btn btn-primary" style="border:none; cursor:pointer;">Отправить заявку</button>
+        <div class="checkbox-row">
+          <input type="checkbox" id="inst-check" checked>
+          <label for="inst-check" style="font-weight:400">Хочу оформить в рассрочку 0%</label>
+        </div>
+        <button type="submit" class="btn btn-amber" style="border:none; cursor:pointer;">Отправить заявку</button>
         <p class="form-note" id="form-note">* Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Форма — демонстрационная: для приёма заявок требуется подключение бэкенда или сервиса форм.</p>
       </form>
     </div>
@@ -450,9 +596,13 @@
 
 <!-- Footer -->
 <footer>
-  <div class="container footer-inner">
-    <img src="assets/logo-header.png" alt="СЕПТИК ПРОФИ" class="logo-foot">
-    <span>© 2026 СЕПТИК ПРОФИ. Монтаж и обслуживание автономной канализации.</span>
+  <div class="footer-inner">
+    <img src="assets/logo-white.svg" alt="СЕПТИК ПРОФИ">
+    <div class="foot-phones">
+      <a href="tel:+79107850007">+7 (910) 785-00-07</a>
+      <a href="tel:+79203035007">+7 (920) 303-50-07</a>
+    </div>
+    <span>© 2026 СЕПТИК ПРОФИ · Монтаж и обслуживание автономной канализации</span>
   </div>
 </footer>
 

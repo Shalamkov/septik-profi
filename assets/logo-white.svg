@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 64" width="250" height="64">
+  <!-- Hexagon with white S -->
+  <polygon points="32,5 57,17 57,47 32,59 7,47 7,17" fill="#22c55e"/>
+  <polygon points="32,9 53,19 53,45 32,55 11,45 11,19" fill="none" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="32" y="41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-style="italic" font-size="28" fill="#ffffff">S</text>
+  <!-- Brand text (light variant for dark backgrounds) -->
+  <text x="70" y="30" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="21" letter-spacing="0.5" fill="#ffffff">СЕПТИК</text>
+  <text x="70" y="52" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" letter-spacing="3" fill="#86efac">ПРОФИ</text>
+</svg>
