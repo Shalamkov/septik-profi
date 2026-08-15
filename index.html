@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>СЕПТИК ПРОФИ — монтаж, обслуживание и откачка септиков</title>
+<meta name="description" content="Автономная канализация под ключ: монтаж септиков, обслуживание, откачка, ремонт. Гарантия по договору, выезд специалиста на участок.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+  :root {
+    --primary: #0b2a4a;
+    --primary-dark: #081f38;
+    --accent: #2ec4e8;
+    --accent-dark: #1d9cc4;
+    --bg-light: #f4f8fb;
+    --text: #22303e;
+    --text-muted: #5d6b7a;
+    --white: #ffffff;
+    --shadow: 0 10px 30px rgba(8, 31, 56, 0.10);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    background: var(--white);
+  }
+
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+  }
+
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 0;
+  }
+
+  .logo img { height: 52px; display: block; }
+
+  nav { display: flex; gap: 28px; align-items: center; }
+
+  nav a {
+    color: var(--text); text-decoration: none; font-size: 0.95rem;
+    font-weight: 500; transition: color 0.2s;
+  }
+  nav a:hover { color: var(--primary); }
+
+  .nav-cta {
+    background: var(--primary); color: var(--white) !important;
+    padding: 10px 20px; border-radius: 8px; font-weight: 700;
+  }
+  .nav-cta:hover { background: var(--primary-dark); }
+
+  .burger {
+    display: none; background: none; border: none; cursor: pointer; padding: 6px;
+  }
+  .burger span {
+    display: block; width: 24px; height: 2px; background: var(--text); margin: 5px 0;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    background:
+      linear-gradient(135deg, rgba(8,31,56,0.92) 0%, rgba(11,42,74,0.82) 45%, rgba(13,70,110,0.72) 100%),
+      url('assets/bg-hero.png') center / cover no-repeat;
+    color: var(--white);
+    padding: 88px 0 84px;
+  }
+
+  .hero-inner { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+
+  .hero .logo-hero { display: flex; justify-content: center; margin-bottom: 28px; }
+  .hero .logo-hero img { max-width: 280px; height: auto; border-radius: 12px; }
+
+  .hero h1 {
+    font-size: 2.4rem; line-height: 1.2; font-weight: 800;
+    margin-bottom: 18px; letter-spacing: -0.02em;
+  }
+  .hero h1 .accent-text { color: var(--accent); }
+
+  .hero p.lead { font-size: 1.12rem; opacity: 0.92; max-width: 540px; margin-bottom: 30px; }
+
+  .btn {
+    display: inline-block; padding: 14px 32px; border-radius: 8px;
+    font-weight: 700; font-size: 1rem; text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary { background: var(--accent); color: var(--primary-dark); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(46,196,232,0.45); }
+  .btn-outline { border: 2px solid rgba(255,255,255,0.7); color: var(--white); margin-left: 12px; }
+  .btn-outline:hover { background: rgba(255,255,255,0.12); }
+
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px;
+  }
+  .stat { background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.16); border-radius: 12px; padding: 18px; }
+  .stat b { display: block; font-size: 1.55rem; color: var(--accent); }
+  .stat span { font-size: 0.84rem; opacity: 0.85; }
+
+  /* Sections */
+  section { padding: 84px 0; }
+
+  .section-title { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; }
+  .section-sub { color: var(--text-muted); max-width: 640px; margin-bottom: 44px; }
+  .center { text-align: center; }
+  .center .section-sub { margin-left: auto; margin-right: auto; }
+
+  /* Services */
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card {
+    background: var(--white); border: 1px solid #e3e9f0; border-radius: 16px;
+    padding: 30px; box-shadow: var(--shadow); transition: transform 0.25s;
+  }
+  .card:hover { transform: translateY(-6px); }
+  .card-icon {
+    width: 52px; height: 52px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), #155a94);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; color: var(--white); margin-bottom: 18px;
+  }
+  .card h3 { font-size: 1.12rem; margin-bottom: 10px; }
+  .card p { color: var(--text-muted); font-size: 0.94rem; }
+
+  /* Advantages */
+  .advantages { background: var(--bg-light); }
+  .adv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .adv-item {
+    display: flex; gap: 16px; background: var(--white);
+    border-radius: 14px; padding: 24px; box-shadow: var(--shadow);
+  }
+  .adv-check {
+    flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%;
+    background: #e0f6fc; color: var(--accent-dark); font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .adv-item h4 { font-size: 1.02rem; margin-bottom: 6px; }
+  .adv-item p { color: var(--text-muted); font-size: 0.92rem; }
+
+  /* How it works */
+  .how-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: center; }
+  .how-grid img { width: 100%; border-radius: 16px; box-shadow: var(--shadow); }
+  .how-list { list-style: none; margin-top: 8px; }
+  .how-list li {
+    position: relative; padding: 12px 0 12px 36px; border-bottom: 1px solid #edf1f5;
+    font-size: 0.98rem;
+  }
+  .how-list li:last-child { border-bottom: none; }
+  .how-list li::before {
+    content: ""; position: absolute; left: 0; top: 18px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 0 4px rgba(46,196,232,0.2);
+  }
+  .how-list b { color: var(--primary); }
+
+  /* Process */
+  .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: step; }
+  .step {
+    background: var(--white); border: 1px solid #e3e9f0; border-radius: 16px;
+    padding: 28px 24px; position: relative;
+  }
+  .step::before {
+    counter-increment: step; content: "0" counter(step);
+    font-size: 2rem; font-weight: 800; color: rgba(11,42,74,0.16);
+    display: block; margin-bottom: 12px;
+  }
+  .step h4 { margin-bottom: 8px; }
+  .step p { color: var(--text-muted); font-size: 0.9rem; }
+
+  /* Contact */
+  .contact { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: var(--white); }
+  .contact .section-sub { color: rgba(255,255,255,0.8); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .contact-info h3 { font-size: 1.3rem; margin-bottom: 24px; }
+  .contact-line { display: flex; gap: 14px; margin-bottom: 20px; align-items: center; }
+  .contact-line .icon {
+    width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+    background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .contact-line b { display: block; font-size: 0.95rem; }
+  .contact-line span { font-size: 0.88rem; opacity: 0.85; }
+
+  form {
+    display: grid; gap: 16px; background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18); border-radius: 16px; padding: 28px;
+  }
+  form label { font-size: 0.88rem; font-weight: 600; }
+  form input, form select, form textarea {
+    width: 100%; padding: 12px 14px; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.95);
+    color: var(--text); font-family: inherit; font-size: 0.95rem;
+  }
+  form textarea { min-height: 100px; resize: vertical; }
+  .form-note { font-size: 0.8rem; opacity: 0.85; }
+
+  /* Footer */
+  footer { background: var(--primary-dark); color: rgba(255,255,255,0.75); padding: 36px 0; font-size: 0.9rem; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  footer img.logo-foot { height: 44px; background: var(--white); border-radius: 8px; padding: 4px; }
+
+  /* Reveal animation */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Responsive */
+  @media (max-width: 920px) {
+    .hero-inner, .contact-grid, .how-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .process-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero h1 { font-size: 2rem; }
+    nav {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      background: var(--white); flex-direction: column; gap: 0;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12); padding: 8px 24px 20px;
+    }
+    nav.open { display: flex; }
+    nav a { padding: 12px 0; border-bottom: 1px solid #eef1f5; }
+    .nav-cta { text-align: center; }
+    .burger { display: block; }
+  }
+
+  @media (max-width: 600px) {
+    .services-grid, .adv-grid, .process-grid { grid-template-columns: 1fr; }
+    .hero { padding: 60px 0; }
+    .hero-stats { grid-template-columns: 1fr; }
+    section { padding: 60px 0; }
+    .section-title { font-size: 1.55rem; }
+    .btn-outline { margin-left: 0; margin-top: 12px; }
+    .hero .logo-hero img { max-width: 220px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="container header-inner">
+    <a href="#" class="logo"><img src="assets/logo-header.png" alt="СЕПТИК ПРОФИ"></a>
+    <nav id="nav">
+      <a href="#services">Услуги</a>
+      <a href="#how">Как это работает</a>
+      <a href="#advantages">Преимущества</a>
+      <a href="#process">Этапы</a>
+      <a href="#contact" class="nav-cta">Оставить заявку</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <h1>Автономная канализация <span class="accent-text">под ключ</span> для дома и дачи</h1>
+      <p class="lead">Монтаж, обслуживание и откачка септиков. Подбираем станцию под ваш участок, устанавливаем за 1–2 дня и берём систему на сервисное обслуживание.</p>
+      <div>
+        <a href="#contact" class="btn btn-primary">Рассчитать стоимость</a>
+        <a href="#services" class="btn btn-outline">Наши услуги</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>12 лет</b><span>опыта в автономной канализации</span></div>
+        <div class="stat"><b>500+</b><span>установленных систем</span></div>
+        <div class="stat"><b>3 года</b><span>гарантии по договору</span></div>
+      </div>
+    </div>
+    <div class="logo-hero">
+      <img src="assets/logo-dark.png" alt="СЕПТИК ПРОФИ — логотип">
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+  <div class="container">
+    <h2 class="section-title reveal">Наши услуги</h2>
+    <p class="section-sub reveal">Полный цикл работ по автономной канализации: от проекта и монтажа до регулярного сервиса.</p>
+    <div class="services-grid">
+      <div class="card reveal">
+        <div class="card-icon">🛠️</div>
+        <h3>Монтаж септиков</h3>
+        <p>Установка под ключ станций Топас, Юнилос, Танк, Астра и других. Земляные работы, подключение, запуск.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🔧</div>
+        <h3>Обслуживание и сервис</h3>
+        <p>Плановое ТО, чистка фильтров и аэраторов, замена расходников, профилактика поломок.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🚛</div>
+        <h3>Откачка и очистка</h3>
+        <p>Вызов ассенизатора, откачка накопительных ёмкостей, промывка и дезинфекция системы.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">📐</div>
+        <h3>Проектирование</h3>
+        <p>Выезд на участок, геология и расчёт: подбираем станцию по грунту, уровню воды и нагрузке.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">⚙️</div>
+        <h3>Ремонт и модернизация</h3>
+        <p>Диагностика, замена насосов, компрессоров и комплектующих, восстановление работоспособности.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🏠</div>
+        <h3>Канализация под ключ</h3>
+        <p>Автономная система «под ключ»: проект, монтаж, подключение дома, гарантия и сервисный договор.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="advantages" id="how">
+  <div class="container">
+    <h2 class="section-title reveal">Как работает автономная канализация</h2>
+    <p class="section-sub reveal">Септик — это локальное очистное сооружение: стоки очищаются прямо на участке и не требуют подключения к центральной сети.</p>
+    <div class="how-grid">
+      <img src="assets/illustration-system.png" alt="Схема работы септика" class="reveal">
+      <ul class="how-list reveal">
+        <li><b>Стоки из дома</b> поступают по трубе в приёмную камеру станции.</li>
+        <li><b>Механическая очистка:</b> крупные фракции оседают в первой камере.</li>
+        <li><b>Биологическая очистка:</b> бактерии и аэрация разлагают органику.</li>
+        <li><b>Отстой и осветление</b> воды во второй камере.</li>
+        <li><b>Очищенная вода</b> уходит в грунт через дренаж или используется для полива.</li>
+        <li>Осадок удаляется при <b>плановом обслуживании</b> — мы напоминаем и приезжаем сами.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Advantages -->
+<section id="advantages">
+  <div class="container">
+    <h2 class="section-title reveal">Почему СЕПТИК ПРОФИ</h2>
+    <p class="section-sub reveal">Работаем официально: договор, смета и гарантия — всё фиксируется на бумаге.</p>
+    <div class="adv-grid">
+      <div class="adv-item reveal">
+        <div class="adv-check">✓</div>
+        <div><h4>Гарантия 3 года</h4><p>Закрепляем гарантию на монтаж и оборудование в договоре. При поломке приезжаем бесплатно.</p></div>
+      </div>
+      <div class="adv-item reveal">
+        <div class="adv-check">✓</div>
+        <div><h4>Монтаж за 1–2 дня</h4><p>Типовые станции устанавливаем за один день, сложные проекты — в течение двух.</p></div>
+      </div>
+      <div class="adv-item reveal">
+        <div class="adv-check">✓</div>
+        <div><h4>Фиксированная смета</h4><p>Цена утверждается до начала работ и не меняется в процессе — без скрытых доплат.</p></div>
+      </div>
+      <div class="adv-item reveal">
+        <div class="adv-check">✓</div>
+        <div><h4>Свой парк техники</h4><p>Собственные экскаватор, спецтехника и ассенизатор — не зависим от подрядчиков по срокам.</p></div>
+      </div>
+      <div class="adv-item reveal">
+        <div class="adv-check">✓</div>
+        <div><h4>Сервис и поддержка</h4><p>Заключаем сервисный договор: плановое ТО, выезд по заявке, напоминание о обслуживании.</p></div>
+      </div>
+      <div class="adv-item reveal">
+        <div class="adv-check">✓</div>
+        <div><h4>Работаем по договору</h4><p>Официальное оформление, чеки и документы для юридических и частных лиц.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section id="process">
+  <div class="container">
+    <h2 class="section-title reveal">Этапы работы</h2>
+    <p class="section-sub reveal">Четыре шага — от первой заявки до работающей системы на вашем участке.</p>
+    <div class="process-grid">
+      <div class="step reveal">
+        <h4>Заявка</h4>
+        <p>Вы звоните или оставляете заявку — уточняем задачу и отвечаем на вопросы.</p>
+      </div>
+      <div class="step reveal">
+        <h4>Выезд и расчёт</h4>
+        <p>Специалист приезжает на участок, делает замеры и готовит смету.</p>
+      </div>
+      <div class="step reveal">
+        <h4>Монтаж</h4>
+        <p>Заключаем договор и устанавливаем станцию: от земляных работ до запуска.</p>
+      </div>
+      <div class="step reveal">
+        <h4>Гарантия и сервис</h4>
+        <p>Передаём систему, подписываем гарантию и при желании — сервисный договор.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="container">
+    <h2 class="section-title reveal">Рассчитайте стоимость монтажа</h2>
+    <p class="section-sub reveal">Оставьте заявку — перезвоним в течение 15 минут, ответим на вопросы и предложим варианты под ваш участок.</p>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>Контакты</h3>
+        <div class="contact-line">
+          <div class="icon">📞</div>
+          <div><b>Телефон</b><span>+7 (___) ___-__-__</span></div>
+        </div>
+        <div class="contact-line">
+          <div class="icon">✉️</div>
+          <div><b>Email</b><span>info@septik-profi.ru</span></div>
+        </div>
+        <div class="contact-line">
+          <div class="icon">🕐</div>
+          <div><b>Режим работы</b><span>Пн–Вс, 8:00–20:00</span></div>
+        </div>
+        <div class="contact-line">
+          <div class="icon">📍</div>
+          <div><b>Выезд</b><span>По всему региону — бесплатно при заключении договора</span></div>
+        </div>
+      </div>
+      <form id="contact-form" class="reveal" novalidate>
+        <label for="name">Ваше имя *</label>
+        <input type="text" id="name" name="name" placeholder="Иван" required>
+        <label for="phone">Телефон *</label>
+        <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+        <label for="service">Услуга</label>
+        <select id="service" name="service">
+          <option>Монтаж септика</option>
+          <option>Обслуживание / ТО</option>
+          <option>Откачка</option>
+          <option>Ремонт</option>
+          <option>Другое</option>
+        </select>
+        <label for="msg">Комментарий</label>
+        <textarea id="msg" name="msg" placeholder="Например: дом на 4 человека, постоянное проживание, участок 10 соток"></textarea>
+        <button type="submit" class="btn btn-primary" style="border:none; cursor:pointer;">Отправить заявку</button>
+        <p class="form-note" id="form-note">* Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Форма — демонстрационная: для приёма заявок требуется подключение бэкенда или сервиса форм.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container footer-inner">
+    <img src="assets/logo-header.png" alt="СЕПТИК ПРОФИ" class="logo-foot">
+    <span>© 2026 СЕПТИК ПРОФИ. Монтаж и обслуживание автономной канализации.</span>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  burger.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Demo form validation
+  const form = document.getElementById('contact-form');
+  const note = document.getElementById('form-note');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    if (!name || !phone) {
+      note.textContent = 'Пожалуйста, заполните имя и телефон.';
+      return;
+    }
+    note.textContent = 'Спасибо! Заявка отправлена (демонстрация). Для реального приёма заявок подключите бэкенд.';
+    form.reset();
+  });
+</script>
+
+</body>
+</html>
